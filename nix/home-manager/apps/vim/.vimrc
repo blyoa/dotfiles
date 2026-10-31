@@ -556,6 +556,7 @@ if s:is_installed('ddc.vim')
         \ }),
         \ 'enableAdditionalTextEdit': v:true,
         \ 'enableResolveItem': v:true,
+        \ 'enableDisplayDetail': v:true,
         \ }})
   call ddc#enable({
         \ 'context_filetype': 'context_filetype'
