@@ -165,6 +165,7 @@ Plug 'sgur/vim-editorconfig'
 Plug 'thinca/vim-qfreplace'
 Plug 'thinca/vim-quickrun'
 Plug 'thinca/vim-ref'
+Plug 'tpope/vim-abolish'
 Plug 'tpope/vim-fugitive'
 Plug 'tyru/capture.vim', {
       \ 'on': ['Capture',],
