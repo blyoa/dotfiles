@@ -495,6 +495,10 @@ if s:is_installed('ctrlp.vim')
     \ 'file': '\v\.(exe|so|dll)$|\..*\.sw[a-z]|\.DS_Store$',
     \ }
 
+  if executable('fd')
+    let g:ctrlp_user_command = 'fd --type f --hidden --exclude .git . %s'
+  endif
+
 
   " disable switch buffer
   let g:ctrlp_switch_buffer = ''
