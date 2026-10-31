@@ -194,6 +194,10 @@ in
         useForceIfIncludes = true;
       };
 
+      merge = {
+        conflictStyle = "zdiff3";
+      };
+
       rebase = {
         autoSquash = true;
         autoStash = true;
