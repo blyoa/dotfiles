@@ -669,6 +669,7 @@ if s:is_installed('markdown-preview.nvim')
 let g:mkdp_auto_close = 0
 let g:mkdp_command_for_global = 1
 let g:mkdp_page_title = '${name}'
+let g:mkdp_theme = 'dark'
 let g:mkdp_preview_options = {
     \ 'mkit': {},
     \ 'katex': {},
