@@ -6,7 +6,6 @@
   };
 
   nix = {
-    useDaemon = true;
 
     settings = {
       auto-optimise-store = true;
