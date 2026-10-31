@@ -7,8 +7,6 @@
 
   nix = {
     useDaemon = true;
-    # based on https://github.com/LnL7/nix-darwin/issues/864
-    package = pkgs.nixVersions.nix_2_24;
 
     settings = {
       auto-optimise-store = true;
