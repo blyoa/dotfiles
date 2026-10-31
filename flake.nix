@@ -56,50 +56,47 @@
     let
       params = import ./nix/params { };
     in
-    flake-utils.lib.eachDefaultSystem (
-      system:
-      let
-        pkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [
-            inputs.ricty-overlay.overlays.default
-            inputs.ricty-nerdfont.overlays.default
-          ];
-        };
-      in
-      {
-        packages = {
-          homeConfigurations.${params.userName} = home-manager.lib.homeManagerConfiguration {
-            inherit pkgs;
+    flake-utils.lib.eachSystem
+      (builtins.filter (system: system != "x86_64-darwin") flake-utils.lib.defaultSystems)
+      (
+        system:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            overlays = [
+              inputs.ricty-overlay.overlays.default
+              inputs.ricty-nerdfont.overlays.default
+            ];
+          };
+        in
+        {
+          packages = {
+            homeConfigurations.${params.userName} = home-manager.lib.homeManagerConfiguration {
+              inherit pkgs;
 
-            extraSpecialArgs = {
-              inherit self inputs params;
-            };
+              extraSpecialArgs = {
+                inherit self inputs params;
+              };
 
-            modules =
-              if pkgs.stdenv.isDarwin then
-                if pkgs.stdenv.isAarch64 then
+              modules =
+                if pkgs.stdenv.isDarwin then
                   [
                     ./nix/home-manager/home/darwin/aarch64
                   ]
-                else
+                else if pkgs.stdenv.isLinux then
                   [
-                    ./nix/home-manager/home/darwin/x86_64
+                    ./nix/home-manager/home/linux/common
                   ]
-              else if pkgs.stdenv.isLinux then
-                [
-                  ./nix/home-manager/home/linux/common
-                ]
-              else
-                [ ];
-          };
+                else
+                  [ ];
+            };
 
-          darwinConfigurations.${params.hostName} = nix-darwin.lib.darwinSystem {
-            inherit pkgs;
-            modules = [ ./nix/system/darwin ];
+            darwinConfigurations.${params.hostName} = nix-darwin.lib.darwinSystem {
+              inherit pkgs;
+              modules = [ ./nix/system/darwin ];
+            };
           };
-        };
-      }
-    );
+        }
+      );
 }
