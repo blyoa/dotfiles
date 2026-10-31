@@ -233,6 +233,7 @@ if !has('gui_running') && &term =~ '^\%(screen\|tmux\)'
   execute "silent! set <xRight>=\<Esc>[@;*C"
   execute "silent! set <xLeft>=\<Esc>[@;*D"
 endif
+set mouse=a
 
 " statusline
 set laststatus=2
