@@ -28,6 +28,7 @@
 
       "com.apple.dock" = {
         autohide = true;
+        mru-spaces = false;
         show-recents = false;
         tilesize = 16;
 
