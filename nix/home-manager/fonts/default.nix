@@ -17,7 +17,7 @@
       roboto-serif
     ])
     ++ [
-      inputs.gen-shin-gothic.packages.${pkgs.system}.default
-      inputs.gen-jyuu-gothic.packages.${pkgs.system}.default
+      inputs.gen-shin-gothic.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.gen-jyuu-gothic.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 }
