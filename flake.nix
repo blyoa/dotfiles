@@ -80,11 +80,11 @@
               };
 
               modules =
-                if pkgs.stdenv.isDarwin then
+                if pkgs.stdenv.hostPlatform.isDarwin then
                   [
                     ./nix/home-manager/home/darwin/aarch64
                   ]
-                else if pkgs.stdenv.isLinux then
+                else if pkgs.stdenv.hostPlatform.isLinux then
                   [
                     ./nix/home-manager/home/linux/common
                   ]
