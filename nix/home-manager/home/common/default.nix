@@ -26,7 +26,7 @@
   home.packages =
     (with pkgs; [
       # nix
-      nixfmt-rfc-style
+      nixfmt
 
       # file operations and search
       bat
