@@ -132,6 +132,14 @@ let
       fi
     '';
   };
+  git-wt-exec = pkgs.writeShellApplication {
+    name = "git-wt-exec";
+    runtimeInputs = with pkgs; [
+      coreutils
+      git
+    ];
+    text = builtins.readFile ./git-wt-exec.sh;
+  };
   rm-merged-branches = pkgs.writeShellApplication {
     name = "rm-merged-branches";
     runtimeInputs = with pkgs; [
@@ -150,6 +158,8 @@ let
   };
 in
 {
+  home.packages = [ git-wt-exec ];
+
   programs.git = {
     enable = true;
     lfs.enable = true;
@@ -222,6 +232,7 @@ in
       alias = {
         "sw" = "!${fzf-git-switch}/bin/fzf-git-switch";
         "rbb" = "!${fzf-git-rebase-branch}/bin/fzf-git-rebase-branch";
+        "wt-exec" = "!${git-wt-exec}/bin/git-wt-exec";
         "rm-merged" = "!${rm-merged-branches}/bin/rm-merged-branches";
       };
     };
